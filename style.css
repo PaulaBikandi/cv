@@ -30,6 +30,18 @@ body {
     gap: 10px;
 }
 
+.lang-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.lang-label {
+    font-size: 13.5px;
+    font-weight: bold;
+    color: var(--navy);
+}
+
 .lang-select {
     padding: 7px 14px;
     border: 1.5px solid var(--navy);

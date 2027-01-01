@@ -1,7 +1,7 @@
 const traducciones = {
     es: {
+        langLabel: "Elegir idioma:",
         printBtn: "Descargar PDF",
-        pdfFile: "CV_Paula_Bikandi_ES.pdf",
         langNames: { es: "Español", eu: "Euskera", en: "Inglés" },
         role: "Ingeniera de Control y Automatización",
         tagline: "Máster en Control, Automatización y Robótica (en curso) | Electrónica Industrial",
@@ -51,8 +51,8 @@ const traducciones = {
         add3Title: "Premios de divulgación y audiovisual:"
     },
     eu: {
+        langLabel: "Hizkuntza aukeratu:",
         printBtn: "Deskargatu PDF",
-        pdfFile: "CV_Paula_Bikandi_EU.pdf",
         langNames: { es: "Gaztelania", eu: "Euskara", en: "Ingelesa" },
         role: "Kontrol eta Automatizazio Ingeniaria",
         tagline: "Kontrol, Automatizazio eta Robotika Masterra (abian) | Elektronika Industriala",
@@ -102,8 +102,8 @@ const traducciones = {
         add3Title: "Dibulgazio eta ikus-entzunezko sariak:"
     },
     en: {
+        langLabel: "Choose language:",
         printBtn: "Download PDF",
-        pdfFile: "CV_Paula_Bikandi_EN.pdf",
         langNames: { es: "Spanish", eu: "Basque", en: "English" },
         role: "Control & Automation Engineer",
         tagline: "M.Sc. Candidate in Control, Automation & Robotics | Industrial Electronics background",
@@ -183,10 +183,22 @@ function cambiarIdioma(idioma) {
     // 4. Ocultar foto solo en la versión en inglés
     const header = document.getElementById("cv-header");
     header.classList.toggle("sin-foto", idioma === "en");
+}
 
-    // 5. Cambiar el archivo PDF que descarga el botón según el idioma
-    const downloadBtn = document.getElementById("download-btn");
-    downloadBtn.href = traducciones[idioma].pdfFile;
+// Generar y descargar el PDF al vuelo desde el HTML actual
+function descargarPDF() {
+    const elemento = document.querySelector(".cv-page");
+    const idiomaActual = document.documentElement.lang.toUpperCase();
+
+    const opciones = {
+        margin: [6, 6, 6, 6],
+        filename: `CV_Paula_Bikandi_${idiomaActual}.pdf`,
+        image: { type: "jpeg", quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true },
+        jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
+    };
+
+    html2pdf().set(opciones).from(elemento).save();
 }
 
 // Cargar en español al abrir la página

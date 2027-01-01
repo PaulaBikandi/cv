@@ -5,18 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CV - Paula Bikandi San Millán</title>
     <link rel="stylesheet" href="style.css">
+    <!-- Librería para generar y descargar el PDF directamente desde el HTML -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 </head>
 <body>
 
     <!-- Barra superior de herramientas (no sale al imprimir) -->
     <div class="toolbar no-print">
-        <select id="lang-select" class="lang-select" onchange="cambiarIdioma(this.value)" aria-label="Idioma">
-            <option value="es">Español</option>
-            <option value="eu">Euskera</option>
-            <option value="en">Inglés</option>
-        </select>
-        <!-- Asegúrate de guardar tu archivo PDF con este nombre en la misma carpeta -->
-        <a id="download-btn" class="print-btn" href="CV_Paula_Bikandi_ES.pdf" download data-i18n="printBtn">Descargar PDF</a>
+        <div class="lang-wrapper">
+            <label for="lang-select" class="lang-label" data-i18n="langLabel">Elegir idioma:</label>
+            <select id="lang-select" class="lang-select" onchange="cambiarIdioma(this.value)">
+                <option value="es">Español</option>
+                <option value="eu">Euskera</option>
+                <option value="en">Inglés</option>
+            </select>
+        </div>
+        <button id="download-btn" class="print-btn" onclick="descargarPDF()" data-i18n="printBtn">Descargar PDF</button>
     </div>
 
     <div class="cv-page">
