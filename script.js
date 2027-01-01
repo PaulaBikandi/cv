@@ -1,6 +1,8 @@
 const traducciones = {
     es: {
-        printBtn: "Guardar / Imprimir PDF",
+        printBtn: "Descargar PDF",
+        pdfFile: "CV_Paula_Bikandi_ES.pdf",
+        langNames: { es: "Español", eu: "Euskera", en: "Inglés" },
         role: "Ingeniera de Control y Automatización",
         tagline: "Máster en Control, Automatización y Robótica (en curso) | Electrónica Industrial",
         location: "Durango / Bilbao",
@@ -49,7 +51,9 @@ const traducciones = {
         add3Title: "Premios de divulgación y audiovisual:"
     },
     eu: {
-        printBtn: "Gorde / Inprimatu PDF",
+        printBtn: "Deskargatu PDF",
+        pdfFile: "CV_Paula_Bikandi_EU.pdf",
+        langNames: { es: "Gaztelania", eu: "Euskara", en: "Ingelesa" },
         role: "Kontrol eta Automatizazio Ingeniaria",
         tagline: "Kontrol, Automatizazio eta Robotika Masterra (abian) | Elektronika Industriala",
         location: "Durango / Bilbo",
@@ -98,7 +102,9 @@ const traducciones = {
         add3Title: "Dibulgazio eta ikus-entzunezko sariak:"
     },
     en: {
-        printBtn: "Save / Print PDF",
+        printBtn: "Download PDF",
+        pdfFile: "CV_Paula_Bikandi_EN.pdf",
+        langNames: { es: "Spanish", eu: "Basque", en: "English" },
         role: "Control & Automation Engineer",
         tagline: "M.Sc. Candidate in Control, Automation & Robotics | Industrial Electronics background",
         location: "Durango / Bilbao, Spain",
@@ -151,7 +157,7 @@ const traducciones = {
 function cambiarIdioma(idioma) {
     document.documentElement.lang = idioma;
 
-    // Actualizar textos simples (permitiendo <strong>)
+    // 1. Actualizar textos simples
     document.querySelectorAll("[data-i18n]").forEach(el => {
         const clave = el.getAttribute("data-i18n");
         if (traducciones[idioma][clave]) {
@@ -159,7 +165,7 @@ function cambiarIdioma(idioma) {
         }
     });
 
-    // Actualizar listas de bullets
+    // 2. Actualizar listas de bullets
     document.querySelectorAll("[data-i18n-list]").forEach(ul => {
         const clave = ul.getAttribute("data-i18n-list");
         ul.innerHTML = traducciones[idioma][clave]
@@ -167,9 +173,20 @@ function cambiarIdioma(idioma) {
             .join("");
     });
 
-    // Marcar botón activo
-    document.querySelectorAll(".lang-btn").forEach(btn => btn.classList.remove("activo"));
-    document.getElementById(`btn-${idioma}`).classList.add("activo");
+    // 3. Actualizar nombres de las opciones del desplegable según el idioma activo
+    const select = document.getElementById("lang-select");
+    select.value = idioma;
+    Array.from(select.options).forEach(option => {
+        option.textContent = traducciones[idioma].langNames[option.value];
+    });
+
+    // 4. Ocultar foto solo en la versión en inglés
+    const header = document.getElementById("cv-header");
+    header.classList.toggle("sin-foto", idioma === "en");
+
+    // 5. Cambiar el archivo PDF que descarga el botón según el idioma
+    const downloadBtn = document.getElementById("download-btn");
+    downloadBtn.href = traducciones[idioma].pdfFile;
 }
 
 // Cargar en español al abrir la página

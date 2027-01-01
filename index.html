@@ -8,19 +8,20 @@
 </head>
 <body>
 
-    <!-- Barra superior de herramientas (no sale al imprimir en PDF) -->
+    <!-- Barra superior de herramientas (no sale al imprimir) -->
     <div class="toolbar no-print">
-        <div class="lang-selector">
-            <button id="btn-es" class="lang-btn activo" onclick="cambiarIdioma('es')">ES</button>
-            <button id="btn-eu" class="lang-btn" onclick="cambiarIdioma('eu')">EU</button>
-            <button id="btn-en" class="lang-btn" onclick="cambiarIdioma('en')">EN</button>
-        </div>
-        <button class="print-btn" onclick="window.print()" data-i18n="printBtn">Guardar / Imprimir PDF</button>
+        <select id="lang-select" class="lang-select" onchange="cambiarIdioma(this.value)" aria-label="Idioma">
+            <option value="es">Español</option>
+            <option value="eu">Euskera</option>
+            <option value="en">Inglés</option>
+        </select>
+        <!-- Asegúrate de guardar tu archivo PDF con este nombre en la misma carpeta -->
+        <a id="download-btn" class="print-btn" href="CV_Paula_Bikandi_ES.pdf" download data-i18n="printBtn">Descargar PDF</a>
     </div>
 
     <div class="cv-page">
         <!-- CABECERA -->
-        <header class="cv-header">
+        <header id="cv-header" class="cv-header">
             <div class="header-info">
                 <h1>PAULA BIKANDI SAN MILLÁN</h1>
                 <p class="subtitle" data-i18n="role">Ingeniera de Control y Automatización</p>

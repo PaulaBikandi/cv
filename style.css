@@ -19,7 +19,7 @@ body {
     line-height: 1.45;
 }
 
-/* BARRA DE IDIOMAS E IMPRESIÓN */
+/* BARRA SUPERIOR (Desplegable de idiomas + Botón de descarga) */
 .toolbar {
     max-width: 850px;
     margin: 0 auto 15px auto;
@@ -30,33 +30,32 @@ body {
     gap: 10px;
 }
 
-.lang-selector {
-    display: flex;
-    gap: 6px;
-}
-
-.lang-btn {
-    padding: 6px 14px;
-    border: 1px solid var(--navy);
+.lang-select {
+    padding: 7px 14px;
+    border: 1.5px solid var(--navy);
     background-color: white;
     color: var(--navy);
     font-weight: bold;
+    font-size: 13.5px;
     border-radius: 6px;
     cursor: pointer;
-    transition: all 0.2s;
+    font-family: inherit;
 }
 
-.lang-btn.activo, .lang-btn:hover {
-    background-color: var(--navy);
-    color: white;
+.lang-select:focus {
+    outline: none;
+    border-color: var(--accent);
 }
 
 .print-btn {
-    padding: 6px 14px;
+    display: inline-block;
+    text-decoration: none;
+    padding: 7px 16px;
     border: none;
     background-color: var(--accent);
     color: white;
     font-weight: bold;
+    font-size: 13.5px;
     border-radius: 6px;
     cursor: pointer;
 }
@@ -83,6 +82,11 @@ body {
     justify-content: space-between;
     align-items: center;
     gap: 20px;
+}
+
+/* OCULTAR FOTO EN INGLÉS */
+.cv-header.sin-foto .header-photo {
+    display: none;
 }
 
 .header-info h1 {
@@ -253,7 +257,7 @@ li {
     .languages-row { flex-direction: column; gap: 4px; }
 }
 
-/* MODO IMPRESIÓN (Guardar como PDF) */
+/* MODO IMPRESIÓN */
 @media print {
     body { background: white; padding: 0; }
     .no-print { display: none; }
