@@ -1,0 +1,261 @@
+:root {
+    --navy: #0B2545;
+    --accent: #0B6E99;
+    --text: #232B36;
+    --muted: #5C6773;
+    --lightbg: #EEF4F8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+    background-color: #dce4ec;
+    color: var(--text);
+    margin: 0;
+    padding: 20px;
+    line-height: 1.45;
+}
+
+/* BARRA DE IDIOMAS E IMPRESIÓN */
+.toolbar {
+    max-width: 850px;
+    margin: 0 auto 15px auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.lang-selector {
+    display: flex;
+    gap: 6px;
+}
+
+.lang-btn {
+    padding: 6px 14px;
+    border: 1px solid var(--navy);
+    background-color: white;
+    color: var(--navy);
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.lang-btn.activo, .lang-btn:hover {
+    background-color: var(--navy);
+    color: white;
+}
+
+.print-btn {
+    padding: 6px 14px;
+    border: none;
+    background-color: var(--accent);
+    color: white;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.print-btn:hover {
+    background-color: var(--navy);
+}
+
+/* HOJA DEL CV */
+.cv-page {
+    max-width: 850px;
+    margin: 0 auto;
+    background-color: white;
+    padding: 32px 38px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    border-radius: 6px;
+}
+
+/* CABECERA */
+.cv-header {
+    background-color: var(--lightbg);
+    padding: 18px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.header-info h1 {
+    color: var(--navy);
+    font-size: 26px;
+    margin: 0 0 4px 0;
+    letter-spacing: 0.5px;
+}
+
+.subtitle {
+    color: var(--accent);
+    font-weight: bold;
+    font-size: 17px;
+    margin: 0 0 4px 0;
+}
+
+.tagline {
+    margin: 0 0 10px 0;
+    font-size: 14px;
+}
+
+.contact-line {
+    font-size: 13px;
+    margin: 2px 0;
+}
+
+.contact-line a {
+    color: var(--text);
+    text-decoration: none;
+}
+
+.contact-line a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+}
+
+.header-photo img {
+    width: 115px;
+    height: 135px;
+    object-fit: cover;
+    object-position: center top;
+    border: 2px solid var(--accent);
+    display: block;
+}
+
+/* FRANJA DE PALABRAS CLAVE */
+.keystrip {
+    background-color: var(--navy);
+    color: white;
+    text-align: center;
+    font-weight: bold;
+    font-size: 13px;
+    padding: 7px 12px;
+    margin-top: 8px;
+}
+
+/* SECCIONES */
+section {
+    margin-top: 18px;
+}
+
+h2 {
+    color: var(--navy);
+    font-size: 15px;
+    text-transform: uppercase;
+    margin: 0 0 8px 0;
+    padding-left: 9px;
+    padding-bottom: 4px;
+    border-left: 3.5px solid var(--accent);
+    border-bottom: 1px solid #cbd5e1;
+}
+
+p {
+    margin: 0 0 6px 0;
+    font-size: 13.5px;
+}
+
+/* EXPERIENCIA */
+.job-box {
+    background-color: var(--lightbg);
+    border-left: 3px solid var(--accent);
+    padding: 10px 14px;
+    margin-bottom: 10px;
+}
+
+.job-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.job-header h3 {
+    color: var(--navy);
+    font-size: 15px;
+    margin: 0;
+}
+
+.date {
+    color: var(--navy);
+    font-weight: bold;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.job-sub {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 2px 0 6px 0;
+}
+
+.job-role {
+    color: var(--accent);
+    font-weight: bold;
+    font-size: 13.5px;
+}
+
+.job-place {
+    color: var(--muted);
+    font-size: 12.5px;
+}
+
+ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 13.5px;
+}
+
+li {
+    margin-bottom: 4px;
+}
+
+/* SKILLS Y FORMACIÓN */
+.skill-line {
+    font-size: 13.5px;
+    margin-bottom: 4px;
+}
+
+.skill-line strong, .edu-title {
+    color: var(--navy);
+}
+
+.edu-item {
+    margin-bottom: 8px;
+}
+
+.edu-school {
+    color: var(--muted);
+    font-size: 12.5px;
+    margin: 1px 0 0 0;
+}
+
+.languages-row {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 13.5px;
+}
+
+/* MÓVIL */
+@media (max-width: 650px) {
+    body { padding: 10px; }
+    .cv-page { padding: 18px; }
+    .cv-header { flex-direction: column-reverse; text-align: center; }
+    .job-header, .job-sub { flex-direction: column; }
+    .languages-row { flex-direction: column; gap: 4px; }
+}
+
+/* MODO IMPRESIÓN (Guardar como PDF) */
+@media print {
+    body { background: white; padding: 0; }
+    .no-print { display: none; }
+    .cv-page { box-shadow: none; padding: 10px; max-width: 100%; }
+}

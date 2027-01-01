@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - Paula Bikandi San Millán</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Barra superior de herramientas (no sale al imprimir en PDF) -->
+    <div class="toolbar no-print">
+        <div class="lang-selector">
+            <button id="btn-es" class="lang-btn activo" onclick="cambiarIdioma('es')">ES</button>
+            <button id="btn-eu" class="lang-btn" onclick="cambiarIdioma('eu')">EU</button>
+            <button id="btn-en" class="lang-btn" onclick="cambiarIdioma('en')">EN</button>
+        </div>
+        <button class="print-btn" onclick="window.print()" data-i18n="printBtn">Guardar / Imprimir PDF</button>
+    </div>
+
+    <div class="cv-page">
+        <!-- CABECERA -->
+        <header class="cv-header">
+            <div class="header-info">
+                <h1>PAULA BIKANDI SAN MILLÁN</h1>
+                <p class="subtitle" data-i18n="role">Ingeniera de Control y Automatización</p>
+                <p class="tagline" data-i18n="tagline">Máster en Control, Automatización y Robótica (en curso) | Electrónica Industrial</p>
+                <p class="contact-line">
+                    <span data-i18n="location">Durango / Bilbao</span> |
+                    +34 606 521 609 |
+                    <a href="mailto:paula@bikandi.com">paula@bikandi.com</a>
+                </p>
+                <p class="contact-line">
+                    <a href="https://www.linkedin.com/in/paula-bikandi-san-millan" target="_blank" rel="noopener">linkedin.com/in/paula-bikandi-san-millan</a>
+                    <span class="driver-license"> | <span data-i18n="license">Carné de conducir B</span></span>
+                </p>
+            </div>
+            <div class="header-photo">
+                <img src="foto.jpg" alt="Paula Bikandi San Millán">
+            </div>
+        </header>
+
+        <!-- FRANJA DE PALABRAS CLAVE -->
+        <div class="keystrip" data-i18n="keystrip">
+            Control MIMO · Identificación de sistemas · MATLAB/Simulink · Python · TIA Portal
+        </div>
+
+        <main>
+            <!-- PERFIL PROFESIONAL -->
+            <section>
+                <h2 data-i18n="secProfile">Perfil profesional</h2>
+                <p data-i18n="profileText"></p>
+            </section>
+
+            <!-- EXPERIENCIA PROFESIONAL -->
+            <section>
+                <h2 data-i18n="secExp">Experiencia profesional</h2>
+
+                <article class="job-box">
+                    <div class="job-header">
+                        <h3>IDOM</h3>
+                        <span class="date" data-i18n="idomDate">sep. 2026 – Actualidad</span>
+                    </div>
+                    <div class="job-sub">
+                        <span class="job-role" data-i18n="idomRole">Prácticas de empresa en Ingeniería de Control — Dpto. de Análisis y Diseño Avanzado (ADA)</span>
+                        <span class="job-place" data-i18n="idomPlace">Bilbao</span>
+                    </div>
+                    <ul data-i18n-list="idomBullets"></ul>
+                </article>
+
+                <article class="job-box">
+                    <div class="job-header">
+                        <h3 data-i18n="innoName">Innomotics (anteriormente Siemens)</h3>
+                        <span class="date" data-i18n="innoDate">oct. 2024 – ago. 2025</span>
+                    </div>
+                    <div class="job-sub">
+                        <span class="job-role" data-i18n="innoRole">Prácticas de empresa — Automatización de Procesos y Ventas Técnicas</span>
+                        <span class="job-place" data-i18n="innoPlace">Bilbao</span>
+                    </div>
+                    <ul data-i18n-list="innoBullets"></ul>
+                </article>
+            </section>
+
+            <!-- COMPETENCIAS TÉCNICAS -->
+            <section>
+                <h2 data-i18n="secSkills">Competencias técnicas</h2>
+                <p class="skill-line"><strong data-i18n="sk1Title">Control y modelado:</strong> <span data-i18n="sk1Text"></span></p>
+                <p class="skill-line"><strong data-i18n="sk2Title">Simulación:</strong> MATLAB/Simulink, Mathematica, EES</p>
+                <p class="skill-line"><strong data-i18n="sk3Title">Automatización y robótica:</strong> Siemens TIA Portal, Machine Simulator, Robocell</p>
+                <p class="skill-line"><strong data-i18n="sk4Title">Programación y datos:</strong> Python, C++, Ada, R (RStudio)</p>
+                <p class="skill-line"><strong data-i18n="sk5Title">Electrónica, embebidos y CAD:</strong> Arduino, MPLAB X IDE, NI Multisim, LTspice, Solid Edge</p>
+            </section>
+
+            <!-- FORMACIÓN ACADÉMICA -->
+            <section>
+                <h2 data-i18n="secEdu">Formación académica</h2>
+                <div class="edu-item">
+                    <div class="job-header">
+                        <strong class="edu-title" data-i18n="mscTitle">Máster en Ingeniería de Control, Automatización y Robótica (INCAR)</strong>
+                        <span class="date" data-i18n="mscDate">2025 – Actualidad</span>
+                    </div>
+                    <p class="edu-school" data-i18n="mscSchool">UPV/EHU, Escuela de Ingeniería de Bilbao</p>
+                </div>
+                <div class="edu-item">
+                    <div class="job-header">
+                        <strong class="edu-title" data-i18n="bscTitle">Grado en Ingeniería Electrónica Industrial y Automática</strong>
+                        <span class="date">2021 – 2025</span>
+                    </div>
+                    <p class="edu-school" data-i18n="bscSchool">UPV/EHU, Escuela de Ingeniería de Bilbao</p>
+                </div>
+            </section>
+
+            <!-- IDIOMAS -->
+            <section>
+                <h2 data-i18n="secLang">Idiomas</h2>
+                <div class="languages-row" data-i18n="langRow"></div>
+            </section>
+
+            <!-- INFORMACIÓN ADICIONAL -->
+            <section>
+                <h2 data-i18n="secAdd">Información adicional</h2>
+                <p class="skill-line"><strong data-i18n="add1Title">Certificación:</strong> <span data-i18n="add1Text"></span></p>
+                <p class="skill-line"><strong data-i18n="add2Title">Docencia:</strong> <span data-i18n="add2Text"></span></p>
+                <p class="skill-line"><strong data-i18n="add3Title">Premios de divulgación y audiovisual:</strong> Ciencia Clip, OnZientzia</p>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
